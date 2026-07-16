@@ -1,0 +1,25 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  api:
+    build: .
+    depends_on:
+      - mongo
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      MONGODB_URI: mongodb://mongo:27017/visiplus
+      JWT_SECRET: change-this-secret-before-production-32
+      JWT_EXPIRES_IN: 7d
+      CORS_ORIGIN: "*"
+
+volumes:
+  mongo-data:
